@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hlas — Voice to Text for macOS</title>
-<meta name="description" content="Hlas is a macOS menu bar app for dictation and meeting recording, with local WhisperKit, native Parakeet v3, calendar reminders, and an optional self-hosted Parakeet server.">
+<title>Hlas — Fully Local Voice to Text for Mac</title>
+<meta name="description" content="Turn speech into text, entirely on your Mac. Hlas offers fully local dictation, AI cleanup, and meeting transcription. Works offline after setup.">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -852,107 +852,43 @@ footer .container {
   color: #555;
 }
 
-/* ---- CLEANUP PIPELINE ---- */
-.cleanup-section { padding: 96px 0; }
+/* ---- LOCAL DICTATION STORY ---- */
+.local-promise { margin-top: 20px; font-size: 14px; line-height: 1.5; font-weight: 600; }
+.cleanup-section { padding: 80px 0; }
 .cleanup-section h2 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 20px; }
-.cleanup-lead {
-  font-size: 17px;
-  line-height: 1.6;
-  color: #bbb;
-  max-width: 720px;
-  margin-bottom: 56px;
+.cleanup-lead { font-size: 18px; line-height: 1.6; color: #ccc; max-width: 620px; margin-bottom: 36px; }
+.local-story { border: 1px solid #555; padding: 28px; }
+.local-story-label { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; margin-bottom: 28px; }
+.local-story-label svg { width: 24px; height: 24px; }
+.pipeline { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.pipe-step { position: relative; min-width: 0; }
+.pipe-step:not(:last-child)::after { content: '→'; position: absolute; right: -27px; top: 22px; color: #f77ba5; font-size: 24px; }
+.pipe-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #34212b; color: #ff9dbf; margin-bottom: 20px; }
+.pipe-icon svg { width: 28px; height: 28px; }
+.pipe-step h3 { font-size: 22px; margin-bottom: 12px; }
+.pipe-step p { font-size: 15px; line-height: 1.6; color: #ccc; }
+.pipe-step .speech-sample { background: #242424; border-radius: 16px 16px 16px 0; padding: 18px; margin-top: 20px; font-size: 18px; color: #eee; }
+.pipe-step .speech-sample--clean { background: #fff1f6; border-radius: 16px 16px 0 16px; color: #222; }
+.cleanup-note { font-size: 13px; line-height: 1.7; color: #bbb; margin-top: 24px; }
+.technical-flow { max-width: 900px; margin-top: 32px; padding-top: 24px; border-top: 1px solid #303030; color: #aaa; }
+.technical-flow figcaption { font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+.technical-flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; list-style: none; }
+.technical-flow li { position: relative; min-width: 0; font-size: 12px; line-height: 1.6; }
+.technical-flow strong { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; color: #ccc; }
+.technical-flow li:not(:last-child)::after { content: ''; position: absolute; right: -18px; top: 7px; width: 6px; height: 6px; border-top: 1px solid #888; border-right: 1px solid #888; transform: rotate(45deg); }
+.technical-flow-note { font-size: 12px; line-height: 1.6; margin-top: 14px; }
+@media (max-width: 600px) {
+  .technical-flow ol { grid-template-columns: 1fr; gap: 22px; }
+  .technical-flow li:not(:last-child)::after { left: 3px; right: auto; top: auto; bottom: -12px; transform: rotate(135deg); }
 }
-.cleanup-lead strong { color: var(--white); font-weight: 700; }
-.new-badge {
-  display: inline-block;
-  background: var(--pink);
-  color: var(--white);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 4px 8px;
-  margin-left: 10px;
-  vertical-align: 4px;
-}
-.pipeline {
-  display: flex;
-  align-items: stretch;
-  gap: 0;
-  flex-wrap: wrap;
-}
-.pipe-step {
-  flex: 1 1 180px;
-  border: 1px solid #333;
-  padding: 24px 20px;
-  min-width: 0;
-}
-.pipe-step--accent { border-color: var(--pink); background: rgba(233, 30, 99, 0.12); }
-.pipe-num {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  color: var(--pink);
-  display: block;
-  margin-bottom: 12px;
-}
-.pipe-step h3 { font-size: 18px; margin-bottom: 8px; }
-.pipe-step p {
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.7;
-  color: #999;
-}
-.pipe-arrow {
-  flex: 0 0 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--pink);
-  font-size: 20px;
-  font-family: var(--mono);
-}
-.cleanup-example {
-  display: grid;
-  grid-template-columns: 1fr 40px 1fr;
-  align-items: stretch;
-  gap: 0;
-  margin-top: 48px;
-  max-width: 900px;
-}
-.cleanup-example > div:not(.pipe-arrow) {
-  border: 1px solid #333;
-  padding: 20px;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.7;
-}
-.cleanup-example .after { border-color: var(--pink); color: var(--white); }
-.cleanup-example .before { color: #888; }
-.cleanup-example .cap {
-  display: block;
-  border: none;
-  padding: 0 0 8px;
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--pink);
-}
-.cleanup-note {
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.7;
-  color: #777;
-  max-width: 900px;
-  margin-top: 32px;
-  letter-spacing: 0.05em;
-}
-
+.engine-details { margin-top: 28px; font-size: 14px; line-height: 1.6; }
+.engine-details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.engine-details p { max-width: 700px; padding-top: 8px; }
+.engine-details summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @media (max-width: 768px) {
-  .pipeline { flex-direction: column; }
-  .pipe-arrow { flex: 0 0 32px; transform: rotate(90deg); }
-  .cleanup-example { grid-template-columns: 1fr; }
-  .cleanup-example .pipe-arrow { transform: rotate(90deg); height: 40px; }
+  .pipeline { grid-template-columns: 1fr; gap: 42px; }
+  .pipe-step:not(:last-child)::after { content: '↓'; left: 24px; right: auto; top: auto; bottom: -34px; }
+  .local-story { padding: 24px; }
 }
 
 /* ---- RESPONSIVE ---- */
@@ -968,7 +904,8 @@ footer .container {
   .specs-grid { grid-template-columns: 1fr; }
   .feature-row { grid-template-columns: 48px 1fr; }
   .feature-tag { display: none; }
-  .nav-links a:not(.nav-cta) { display: none; }
+  .nav-links a:not(.nav-cta):not(.nav-docs) { display: none; }
+  .nav-links { gap: 14px; }
   footer .container { flex-direction: column; gap: 16px; text-align: center; }
   .compat-grid { grid-template-columns: repeat(3, 1fr); }
 }
@@ -1001,8 +938,8 @@ footer .container {
     <div class="nav-links">
       <a href="#cleanup">AI cleanup</a>
       <a href="#features">Features</a>
-      <a href="#engines">Engines</a>
-      <a href="#languages">Languages</a>
+      <a href="#engines">On your Mac</a>
+      <a href="docs.html" class="nav-docs">Docs</a>
       <a href="#download" class="nav-cta">Download</a>
     </div>
   </div>
@@ -1016,12 +953,11 @@ footer .container {
   <div class="container">
     <div class="hero-grid">
       <div>
-        <span class="label label--pink">macOS menu bar app</span>
-        <h1>Speak.<br><span class="pink">Text appears.</span></h1>
-        <p class="hero-sub">
-          Hlas lives in your menu bar. Press a hotkey to dictate wherever your cursor is, or record a meeting with microphone and system audio together. Calendar reminders can prompt you when a matching meeting starts. Run WhisperKit or Parakeet v3 entirely on your Mac, with your own remote Parakeet server available when you want to offload dictation.
-        </p>
+        <span class="label label--pink">Fully local voice to text</span>
+        <h1>Your voice.<br>Your Mac.<br><span class="pink">Fully local.</span></h1>
+        <p class="hero-sub">Speak naturally. Hlas turns your words into text in the app you’re using. Transcription and AI cleanup run entirely on your Mac.</p>
         <a href="https://github.com/davidbudac/hlas-releases/releases/latest/download/Hlas.dmg" class="hero-cta">Download for macOS</a>
+        <p class="local-promise">Your audio stays with you. Works offline after setup.</p>
         <p class="hero-badge">macOS 14+ Sonoma &middot; Apple Silicon</p>
       </div>
       <div class="hero-icon-area">
@@ -1060,59 +996,42 @@ footer .container {
 <!-- AI CLEANUP PIPELINE (BLACK) -->
 <section class="cleanup-section section-black" id="cleanup">
   <div class="container">
-    <span class="label label--pink">// two models, one hotkey</span>
-    <h2>Transcribed, then cleaned up.<span class="new-badge">New</span></h2>
-    <p class="cleanup-lead">
-      Hlas now runs a <strong>second model</strong> after the transcription. The first one turns
-      your speech into text. The second one rewrites that text into something you would actually
-      send: fillers dropped, false starts resolved to what you landed on, punctuation and
-      capitalization applied, spoken numbers, dates, currency and email addresses written out.
-      <strong>Both run on your Mac.</strong> Nothing is uploaded.
-    </p>
-
-    <div class="pipeline">
-      <div class="pipe-step">
-        <span class="pipe-num">01</span>
-        <h3>Record</h3>
-        <p>Hold the hotkey and speak. Audio stays in memory.</p>
-      </div>
-      <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
-      <div class="pipe-step">
-        <span class="pipe-num">02</span>
-        <h3>Transcribe</h3>
-        <p>WhisperKit or Parakeet v3, locally. Raw words, exactly as spoken.</p>
-      </div>
-      <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
-      <div class="pipe-step pipe-step--accent">
-        <span class="pipe-num">03</span>
-        <h3>Clean up</h3>
-        <p>S1-mini rewrites the raw transcript on-device. This is the new part.</p>
-      </div>
-      <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
-      <div class="pipe-step">
-        <span class="pipe-num">04</span>
-        <h3>Insert</h3>
-        <p>Finished text lands at your cursor, in whatever app you are in.</p>
-      </div>
+    <span class="label label--pink">// private by design</span>
+    <h2>You speak. Hlas takes care of the text.</h2>
+    <p class="cleanup-lead">Lose the “ums” and false starts. Optional AI cleanup turns your dictation into clear, readable text—all on your Mac.</p>
+    <div class="local-story">
+      <p class="local-story-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M1 20h22M9 16v4m6-4v4"/></svg>All on your Mac. Nothing uploaded.</p>
+      <ol class="pipeline" role="list" aria-label="Local dictation with AI cleanup enabled">
+        <li class="pipe-step">
+          <span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span>
+          <h3>You speak</h3>
+          <p>Use your shortcut and say what’s on your mind.</p>
+          <p class="speech-sample">“Um, let’s meet at two—actually, three.”</p>
+        </li>
+        <li class="pipe-step">
+          <span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/></svg></span>
+          <h3>Hlas tidies it up</h3>
+          <p>Your speech becomes text, with fillers removed and corrections worked in.</p>
+        </li>
+        <li class="pipe-step">
+          <span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg></span>
+          <h3>Text appears</h3>
+          <p>Right at your cursor, ready for a quick review.</p>
+          <p class="speech-sample speech-sample--clean">Let’s meet at 3.</p>
+        </li>
+      </ol>
     </div>
-
-    <div class="cleanup-example">
-      <div class="before">
-        <span class="cap">After step 02</span>
-        um so lets meet on the uh fifth of march no sorry the sixth at like two thirty and ill send
-        the notes to dave at example dot com
-      </div>
-      <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
-      <div class="after">
-        <span class="cap">After step 03</span>
-        Let's meet on the 6th of March at 2:30, and I'll send the notes to dave@example.com.
-      </div>
-    </div>
-
-    <p class="cleanup-note">
-      Settings &rsaquo; Text &rsaquo; AI cleanup. Off by default. Four tones, optional bullet lists
-      and email layout. Downloads a ~350&nbsp;MB model on first use; English only for now.
-    </p>
+    <figure class="technical-flow" aria-labelledby="technical-flow-caption">
+      <figcaption id="technical-flow-caption">A closer look · the local pipeline</figcaption>
+      <ol role="list">
+        <li><strong>Audio capture</strong>Microphone input</li>
+        <li><strong>Speech → text</strong>WhisperKit or Parakeet v3</li>
+        <li><strong>AI cleanup</strong>S1-mini · optional</li>
+        <li><strong>Text insertion</strong>Into your active app</li>
+      </ol>
+      <p class="technical-flow-note">The speech model transcribes; S1-mini refines the text. Both run on your Mac. Dictionary replacements and any translation happen before AI cleanup.</p>
+    </figure>
+    <p class="cleanup-note">Enable AI cleanup in Settings → Text. English dictation only; not meeting recordings. Requires a one-time download of about 350 MB.</p>
   </div>
 </section>
 
@@ -1139,10 +1058,8 @@ footer .container {
 <section class="statement section-pink">
   <div class="container">
     <span class="label label--white">// why hlas</span>
-    <h2>"Hlas" means voice in Czech. This is the voice input macOS deserves.</h2>
-    <p>
-      No app to switch to. No window to manage. Hlas sits silently in your menu bar until you need it. One hotkey activates dictation. Your words flow directly into whatever app you are using -- browser, IDE, notes, Slack, anywhere.
-    </p>
+    <h2>Your words stay on your Mac.</h2>
+    <p>Dictate a message or transcribe a meeting without uploading your audio. Download your models once, then work offline.</p>
   </div>
 </section>
 
@@ -1156,12 +1073,12 @@ footer .container {
       <span class="key-plus">+</span>
       <div class="key-cap">&#8679; Shift</div>
       <span class="key-plus">+</span>
-      <div class="key-cap">X</div>
+      <div class="key-cap">Space</div>
     </div>
     <p class="hotkey-result">
       Press &rarr; Speak &rarr; <span>Text appears at your cursor</span> &rarr; Done.
     </p>
-    <p style="font-family:var(--mono);font-size:12px;color:#999;margin-top:16px;letter-spacing:0.05em;">The hotkey is fully configurable. Switch between push-to-talk and toggle mode from the main popover, and assign a separate shortcut for meeting recording.</p>
+    <p style="font-family:var(--mono);font-size:12px;color:#999;margin-top:16px;letter-spacing:0.05em;">Choose your own shortcut. Hold to talk, or press to start and stop.</p>
   </div>
 </section>
 
@@ -1253,80 +1170,14 @@ footer .container {
 <section class="features-section section-white" id="features">
   <div class="container">
     <span class="label label--pink">// features</span>
-    <h2>Everything voice input needs</h2>
+    <h2>Less typing. More getting things done.</h2>
     <div>
-      <div class="feature-row">
-        <span class="feature-num">01</span>
-        <div>
-          <p class="feature-title">Menu Bar Native</p>
-          <p class="feature-desc">Lives in your menu bar. No dock icon or full app window to manage. Dictation and meeting controls sit side by side in the main popover, with live audio-level feedback while recording.</p>
-        </div>
-        <span class="feature-tag">Core</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-num">02</span>
-        <div>
-          <p class="feature-title">Three Transcription Paths</p>
-          <p class="feature-desc">Choose local WhisperKit, native Parakeet v3 on the Apple Neural Engine, or your own remote Parakeet server. Switch when your workflow changes.</p>
-        </div>
-        <span class="feature-tag">Engine</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-num">03</span>
-        <div>
-          <p class="feature-title">60+ Languages</p>
-          <p class="feature-desc">WhisperKit covers 60+ languages. Parakeet v3 automatically recognizes 25 European languages with no manual model switching.</p>
-        </div>
-        <span class="feature-tag">Languages</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-num">04</span>
-        <div>
-          <p class="feature-title">Smart Text Processing</p>
-          <p class="feature-desc">Automatic filler word removal (um, uh, like), smart punctuation insertion, and a personal dictionary for names and technical terms.</p>
-        </div>
-        <span class="feature-tag">Text</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-num">05</span>
-        <div>
-          <p class="feature-title">Built-in Translation</p>
-          <p class="feature-desc">Speak in one language, get text in another. Use Whisper's English translation or Apple Translation with either local engine on macOS 15+.</p>
-        </div>
-        <span class="feature-tag">Translate</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-num">06</span>
-        <div>
-          <p class="feature-title">Works Everywhere</p>
-          <p class="feature-desc">Text is inserted wherever your cursor is. Browsers, IDEs, notes apps, Slack, email -- any text field in any application.</p>
-        </div>
-        <span class="feature-tag">Universal</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-num">07</span>
-        <div>
-          <p class="feature-title">Meeting Recording</p>
-          <p class="feature-desc">Record microphone and system audio together from the main popover, menu bar menu, or an optional hotkey. Hlas mixes both tracks, transcribes the meeting locally, and saves the result to History. System-audio capture requires macOS 14.4+.</p>
-        </div>
-        <span class="feature-tag">Meetings</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-num">08</span>
-        <div>
-          <p class="feature-title">Calendar Recording Reminders</p>
-          <p class="feature-desc">Choose which calendars to watch, filter events by title keywords, and optionally require a Zoom, Google Meet, Microsoft Teams, or Webex link. Start recording from the notification, or enable a cancellable 10-second auto-start countdown. Hlas must be running.</p>
-        </div>
-        <span class="feature-tag">Calendar</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-num">09</span>
-        <div>
-          <p class="feature-title">Clear Permission Recovery</p>
-          <p class="feature-desc">See live Microphone and Accessibility status, jump directly to the right System Settings pane, and rerun the setup assistant after a permission reset. A menu bar badge warns you if required access is revoked.</p>
-        </div>
-        <span class="feature-tag">macOS</span>
-      </div>
+      <div class="feature-row"><span class="feature-num">01</span><div><h3 class="feature-title">Ready when you are</h3><p class="feature-desc">One shortcut starts dictation. Your text appears where you’re already working.</p></div></div>
+      <div class="feature-row"><span class="feature-num">02</span><div><h3 class="feature-title">Speak your language</h3><p class="feature-desc">Dictate in 60+ languages with WhisperKit, or 25 European languages with Parakeet.</p></div></div>
+      <div class="feature-row"><span class="feature-num">03</span><div><h3 class="feature-title">Make it sound like you</h3><p class="feature-desc">Clean up your wording and save the right spellings for names you use often.</p></div></div>
+      <div class="feature-row"><span class="feature-num">04</span><div><h3 class="feature-title">Speak in one language. Write in another.</h3><p class="feature-desc">Translate to English with Whisper, or use Apple Translation on macOS 15+.</p></div></div>
+      <div class="feature-row"><span class="feature-num">05</span><div><h3 class="feature-title">Keep a record of your meetings</h3><p class="feature-desc">Capture your mic and meeting audio, then transcribe locally. Requires macOS 14.4+.</p></div></div>
+      <div class="feature-row"><span class="feature-num">06</span><div><h3 class="feature-title">Remember to record</h3><p class="feature-desc">Get a reminder when a matching calendar event starts. Hlas must be running.</p></div></div>
     </div>
   </div>
 </section>
@@ -1351,47 +1202,15 @@ footer .container {
 <!-- TRANSCRIPTION ENGINES (PINK) -->
 <section class="engines-section section-pink" id="engines">
   <div class="container">
-    <span class="label label--white">// transcription engines</span>
-    <h2>Three paths. Your choice.</h2>
-    <p class="engines-sub">Two run entirely on your Mac. One connects to infrastructure you control.</p>
+    <span class="label label--white">// runs on your Mac</span>
+    <h2>Fully local. Even the AI.</h2>
+    <p class="engines-sub">Choose a speech model, download it once, and dictate offline.</p>
     <div class="engines-grid">
-      <div class="engine-panel">
-        <span class="engine-badge">Local / Flexible</span>
-        <h3>WhisperKit</h3>
-        <p>Choose from several Whisper model sizes and run transcription entirely on your Mac. Best when broad language coverage and built-in English translation matter.</p>
-        <ul class="engine-specs">
-          <li>60+ supported languages</li>
-          <li>Multiple model sizes</li>
-          <li>Whisper English translation</li>
-          <li>Runs fully on-device</li>
-          <li>Audio stays on your Mac</li>
-        </ul>
-      </div>
-      <div class="engine-panel">
-        <span class="engine-badge">Local / Fast</span>
-        <h3>Parakeet v3</h3>
-        <p>Run NVIDIA Parakeet TDT 0.6B v3 natively through FluidAudio and CoreML. The model is optimized for Apple Silicon and cached after the first download.</p>
-        <ul class="engine-specs">
-          <li>25 European languages</li>
-          <li>Automatic language detection</li>
-          <li>Apple Neural Engine inference</li>
-          <li>Works offline after download</li>
-          <li>Audio stays on your Mac</li>
-        </ul>
-      </div>
-      <div class="engine-panel">
-        <span class="engine-badge">Self-hosted</span>
-        <h3>Remote Parakeet</h3>
-        <p>Point Hlas at your own Parakeet server and move transcription off the Mac. It is the same simple workflow, backed by an NVIDIA GPU you operate.</p>
-        <ul class="engine-specs">
-          <li>Parakeet TDT 0.6B v3</li>
-          <li>NVIDIA / CUDA acceleration</li>
-          <li>Server address you control</li>
-          <li>No local model load</li>
-          <li>WhisperKit fallback for meetings</li>
-        </ul>
-      </div>
+      <div class="engine-panel"><span class="engine-badge">60+ languages</span><h3>WhisperKit</h3><p>Broad language support, with built-in translation to English.</p></div>
+      <div class="engine-panel"><span class="engine-badge">25 European languages</span><h3>Parakeet</h3><p>Built for Apple Silicon. Recognizes your language automatically.</p></div>
+      <div class="engine-panel"><span class="engine-badge">Optional · English</span><h3>AI cleanup</h3><p>Polish your dictation locally, with a choice of tone and formatting.</p></div>
     </div>
+    <details class="engine-details"><summary>Prefer to use your own server?</summary><p>Advanced users can connect a self-hosted Parakeet server. In this optional mode, dictation audio is sent to your configured server instead of being processed on your Mac. Meeting transcription still runs locally.</p></details>
   </div>
 </section>
 
@@ -1445,7 +1264,7 @@ footer .container {
 <section class="compat-section section-pink" id="compat">
   <div class="container">
     <span class="label label--white">// compatibility</span>
-    <h2>Works with every app</h2>
+    <h2>Write in the apps you use</h2>
     <p class="compat-sub">Text appears wherever your cursor is. No plugins, no integrations needed.</p>
     <div class="compat-grid">
       <div class="compat-item">
@@ -1500,70 +1319,6 @@ footer .container {
   </div>
 </section>
 
-<!-- TECH SPECS (BLACK) -->
-<section class="specs-section section-black">
-  <div class="container">
-    <span class="label label--pink">// technical</span>
-    <h2>Under the hood</h2>
-    <div class="specs-grid">
-      <div class="spec-cell">
-        <p class="spec-val">60+</p>
-        <p class="spec-key">Languages</p>
-      </div>
-      <div class="spec-cell">
-        <p class="spec-val">LOCAL</p>
-        <p class="spec-key">Offline Capable</p>
-      </div>
-      <div class="spec-cell">
-        <p class="spec-val">3</p>
-        <p class="spec-key">Transcription Paths</p>
-      </div>
-      <div class="spec-cell">
-        <p class="spec-val">14+</p>
-        <p class="spec-key">macOS Version</p>
-      </div>
-      <div class="spec-cell">
-        <p class="spec-val">ANE</p>
-        <p class="spec-key">Neural Engine</p>
-      </div>
-      <div class="spec-cell">
-        <p class="spec-val">100%</p>
-        <p class="spec-key">Private (Local)</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SMART TEXT (WHITE) -->
-<section class="smart-section section-white">
-  <div class="container">
-    <span class="label label--pink">// text processing</span>
-    <h2>Raw speech. Clean text.</h2>
-    <div class="smart-grid">
-      <div class="smart-card">
-        <h3>Filler Word Removal</h3>
-        <div class="smart-before">um so like I was thinking uh that we should um probably like update the um design</div>
-        <div class="smart-after">I was thinking that we should probably update the design</div>
-      </div>
-      <div class="smart-card">
-        <h3>Smart Punctuation</h3>
-        <div class="smart-before">hey can you send me that file i need it by tomorrow also dont forget the meeting</div>
-        <div class="smart-after">Hey, can you send me that file? I need it by tomorrow. Also, don't forget the meeting.</div>
-      </div>
-      <div class="smart-card">
-        <h3>Personal Dictionary</h3>
-        <div class="smart-before">we need to update the hlaz app and push to ex code</div>
-        <div class="smart-after">We need to update the Hlas app and push to Xcode.</div>
-      </div>
-      <div class="smart-card">
-        <h3>Translation</h3>
-        <div class="smart-before" style="text-decoration:none;color:#666">[Speaking in German] "Ich muss das Design aktualisieren"</div>
-        <div class="smart-after">I need to update the design</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- WAVEFORM DIVIDER -->
 <div class="waveform-divider waveform-divider--pink" style="background:var(--white);padding:20px 0;border-top:2px solid var(--black);">
   <span class="bar" style="height:6px;animation-delay:0s"></span>
@@ -1584,8 +1339,8 @@ footer .container {
   <div class="container">
     <img src="icon.png" alt="Hlas" class="app-icon-medium" width="120" height="120" loading="lazy" style="margin:0 auto 24px;border:none;">
     <span class="label label--pink">// get started</span>
-    <h2>Your voice.<br><span class="pink">Your text.</span></h2>
-    <p class="download-sub">Free to download. Start dictating in seconds.</p>
+    <h2>Start speaking.<br><span class="pink">Stay local.</span></h2>
+    <p class="download-sub">Free to download. Set up once. Dictate offline.</p>
     <a href="https://github.com/davidbudac/hlas-releases/releases/latest/download/Hlas.dmg" class="download-btn">Download Hlas</a>
     <p class="download-meta">macOS 14+ Sonoma &middot; Apple Silicon &middot; Models download on demand</p>
     <div class="download-tip">
@@ -1604,8 +1359,8 @@ footer .container {
     <span class="footer-brand">hlas<span>.</span></span>
     <div class="footer-links">
       <a href="#features">Features</a>
-      <a href="#engines">Engines</a>
-      <a href="#languages">Languages</a>
+      <a href="#engines">On your Mac</a>
+      <a href="docs.html" class="nav-docs">Docs</a>
       <a href="mailto:davidbudac@gmail.com">Contact</a>
     </div>
     <span class="footer-copy">&copy; 2026 Hlas. All rights reserved.</span>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Set up Hlas on your Mac. Learn local dictation, AI cleanup, translation, meeting recording, and how to manage your transcripts.">
+<title>Hlas Docs — Setup &amp; User Guide</title>
+<style>
+* { box-sizing: border-box; }
+:root { --pink: #c61750; --ink: #161616; --muted: #595959; --line: #dedede; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; color: var(--ink); background: white; font: 16px/1.65 -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+a { color: var(--pink); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:where(a,summary):focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+.top { position: sticky; top: 0; z-index: 5; background: white; border-bottom: 2px solid var(--ink); }
+.top-inner { max-width: 1200px; margin: auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-size: 24px; font-weight: 800; letter-spacing: -1px; color: var(--ink); text-decoration: none; }
+.brand img { vertical-align: middle; margin-right: 8px; }
+.brand span { color: var(--pink); }
+.top nav { display: flex; gap: 24px; align-items: center; font-size: 14px; }
+.download { padding: 6px 14px; background: var(--pink); color: white; text-decoration: none; font-weight: 600; }
+.skip { position: fixed; top: -100px; left: 16px; padding: 10px; background: white; z-index: 10; }
+.skip:focus { top: 8px; }
+.layout { max-width: 1200px; padding: 56px 24px 80px; margin: auto; display: grid; grid-template-columns: 210px minmax(0, 760px); gap: 64px; }
+.sidebar { position: sticky; top: 100px; align-self: start; }
+.sidebar p,.eyebrow { font: 12px/1.5 'SF Mono', Menlo, monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.sidebar nav { display: grid; gap: 8px; }
+.sidebar a { text-decoration: none; color: var(--muted); font-size: 14px; }
+.sidebar a:hover { color: var(--pink); }
+h1,h2,h3 { line-height: 1.15; letter-spacing: -.035em; }
+h1 { font-size: clamp(40px,6vw,64px); margin: 12px 0 20px; }
+h2 { font-size: 30px; margin: 0 0 20px; }
+h3 { font-size: 20px; margin: 30px 0 10px; }
+p { margin: 0 0 16px; }
+.lead { font-size: 20px; color: var(--muted); max-width: 650px; }
+section { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 40px; }
+li { margin-bottom: 10px; }
+ol,ul { padding-left: 24px; }
+.start-here { margin-top: 32px; }
+.guide-visual { margin: 28px 0; border: 1px solid var(--line); background: #fafafa; }
+.guide-visual img { display: block; width: 100%; height: auto; }
+.guide-visual figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+.walkthrough li { padding-left: 4px; margin-bottom: 18px; }
+:where([tabindex]):focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+.note { border-left: 3px solid var(--pink); background: #fff4f7; padding: 16px 20px; margin: 24px 0; }
+.note p:last-child { margin: 0; }
+kbd { font: 13px 'SF Mono', Menlo, monospace; padding: 3px 6px; border: 1px solid #bbb; border-bottom-width: 2px; white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th,td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #f5f5f5; }
+summary { cursor: pointer; font-weight: 600; padding: 16px 0; }
+details { border-bottom: 1px solid var(--line); }
+details p { color: var(--muted); padding-right: 12px; }
+code { overflow-wrap: anywhere; font-size: .9em; }
+footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+@media(max-width:800px) { .layout { grid-template-columns: 1fr; gap: 32px; padding-top: 28px; } .sidebar { position: static; } .sidebar nav { grid-template-columns: repeat(2,minmax(0,1fr)); } .top nav { gap: 14px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to guide</a>
+<header class="top"><div class="top-inner"><a class="brand" href="index.html" aria-label="Hlas home"><img src="icon.png" alt="" width="28" height="28">hlas<span>.</span></a><nav aria-label="Primary"><a href="index.html">Home</a><a href="docs.html" aria-current="page">Docs</a><a class="download" href="https://github.com/davidbudac/hlas-releases/releases/latest/download/Hlas.dmg">Download</a></nav></div></header>
+<div class="layout">
+<aside class="sidebar"><p>In this guide</p><nav aria-label="Guide sections">
+<a href="#setup">1. Set up Hlas</a><a href="#dictation">2. Dictate your first text</a><a href="#models">3. Models &amp; languages</a><a href="#cleanup">4. Clean up your text</a><a href="#translation">5. Translation</a><a href="#meetings">6. Record meetings</a><a href="#history">7. History &amp; privacy</a><a href="#settings">8. Settings at a glance</a><a href="#help">9. Troubleshooting</a>
+</nav></aside>
+<main id="guide" tabindex="-1">
+<p class="eyebrow">Hlas documentation</p><h1>A little setup.<br>A lot less typing.</h1>
+<p class="lead">New to voice typing? Start here. We’ll walk through installing Hlas, giving it permission to hear you, and turning your first sentence into text. You don’t need to understand AI or change every setting.</p>
+<div class="note"><p><strong>Fully local, from speech to finished text.</strong> Choose a local speech model and your audio stays on your Mac. AI cleanup runs locally too. Download your models once, then use them offline.</p></div>
+<div class="start-here"><h2>Start with one small task</h2><p>Follow sections 1 and 2 to write a sentence in Notes. Once that works, try cleanup, translation, or meetings when you need them.</p><p><strong>What Hlas does:</strong> you speak, stop recording, and Hlas turns your speech into written words. This is called <em>dictation</em>. It listens when you start a recording, not continuously in the background.</p><p><strong>How to read this guide:</strong> “Settings → General” means open Hlas’s Settings window, then click General on the left. A <em>shortcut</em> or <em>hotkey</em> is a combination of keyboard keys you press together.</p></div>
+<section id="setup"><h2>1. Set up Hlas</h2>
+<p>You’ll need an <strong>Apple Silicon Mac (M1 or newer)</strong> with <strong>macOS 14 Sonoma or later</strong>. Meeting recording requires macOS 14.4+; Apple Translation requires macOS 15+.</p>
+<p>To check your Mac, click the Apple menu in the top-left corner of your screen, then <strong>About This Mac</strong>. Look for an Apple M-series chip and the macOS version.</p>
+<h3>Step 1. Download and install</h3>
+<ol class="walkthrough"><li><strong>Download the app.</strong> Click <a href="https://github.com/davidbudac/hlas-releases/releases/latest/download/Hlas.dmg">Download Hlas</a>. Wait for your browser to finish downloading a file named <strong>Hlas.dmg</strong>. A DMG is a Mac installation file.</li><li><strong>Open the downloaded file.</strong> In Finder, choose Downloads in the left sidebar, then double-click Hlas.dmg. This opens the installer.</li><li><strong>Copy Hlas into Applications.</strong> Drag the Hlas app onto the Applications folder in the installer. If you don’t see an Applications shortcut, open Applications in a second Finder window and drag Hlas there. Wait for copying to finish.</li><li><strong>Open your installed copy.</strong> In Finder, click Applications and double-click Hlas. If macOS asks whether you want to open an app downloaded from the internet, check that it is Hlas and choose Open.</li></ol>
+<figure class="guide-visual"><a href="assets/docs/install.svg" aria-label="Open installation illustration at full size"><img src="assets/docs/install.svg" width="760" height="270" alt="Illustrated installation sequence: open Hlas.dmg, drag Hlas into Applications, then open Hlas from Applications."></a><figcaption>Illustrated guide: copy the app into Applications before opening it. This is not an app screenshot. Select the image to view it full size.</figcaption></figure>
+<h3>Step 2. Find Hlas in the menu bar</h3>
+<p>The <strong>menu bar</strong> is the thin strip across the top of your Mac’s screen, near the clock and Wi-Fi icon. Hlas appears there as a small microphone. It does not have an icon in the Dock along the bottom of the screen.</p>
+<p><strong>Click the microphone once</strong> to open Hlas’s small control panel. To open the app menu, <strong>right-click</strong> the microphone. On a trackpad, click with two fingers; you can also hold the Control key while clicking. Choose <strong>Settings</strong> in that menu whenever this guide refers to Hlas Settings.</p>
+<figure class="guide-visual"><a href="assets/docs/menu-bar.svg" aria-label="Open menu bar illustration at full size"><img src="assets/docs/menu-bar.svg" width="760" height="270" alt="Illustrated menu bar with the Hlas microphone highlighted near the clock. Click opens recording controls; right-click gives access to Settings and History."></a><figcaption>Illustrated guide: look for the microphone at the top of the screen. Its position among your other menu bar icons may differ. Select the image to view it full size.</figcaption></figure>
+<h3>Step 3. Complete the setup assistant</h3>
+<p>The first time you open Hlas, a small welcome panel walks you through setup. Click <strong>Continue</strong> to move between its screens. You can use <strong>Back</strong> if you want to change a choice.</p>
+<ol class="walkthrough"><li><strong>Microphone Access:</strong> when macOS asks to let Hlas use the microphone, allow access. Hlas needs this to hear your voice. The setup panel should then say <strong>Permission granted</strong>.</li><li><strong>Accessibility Access:</strong> click <strong>Open System Settings</strong> if access is not already granted. In the Accessibility list, find Hlas and turn its switch on. Your Mac may ask you to unlock the setting. Return to Hlas by clicking its menu bar microphone. This permission lets Hlas paste words into your other apps; it does not mean you need to use accessibility features yourself.</li><li><strong>Choose Your Engine:</strong> an engine is the part that recognizes speech. The assistant recommends <strong>Local Parakeet v3</strong> for its supported European languages. Choose <strong>WhisperKit</strong> if you need its wider language selection. Both work on your Mac. You can change this later.</li><li><strong>Wait for the download.</strong> A <em>model</em> is the file the app needs to recognize speech. It is downloaded once, then kept on your Mac. You can continue through setup while it downloads, but wait until it is ready before your first recording.</li><li><strong>Set Your Hotkey:</strong> keep the default <strong>⌘ Shift Space</strong> for now. Choose <strong>Toggle</strong> if you prefer pressing once to start and again to stop, or <strong>Push-to-talk</strong> if you prefer holding the keys while speaking. Click <strong>Get Started</strong>.</li></ol>
+<div class="note"><p><strong>You’re ready when:</strong> setup is finished, the speech model is no longer downloading or loading, and Hlas shows a green ready indicator. The first setup takes longer than later launches.</p></div>
+<h3>What the permissions are for</h3>
+<div class="table-wrap" role="region" aria-label="Permissions" tabindex="0"><table><thead><tr><th scope="col">Permission</th><th scope="col">Why Hlas needs it</th></tr></thead><tbody><tr><th scope="row">Microphone</th><td>Record your voice.</td></tr><tr><th scope="row">Accessibility</th><td>Paste the transcript into your active app.</td></tr><tr><th scope="row">System Audio Recording</th><td>Include the other side of a meeting. Needed when capturing system audio.</td></tr><tr><th scope="row">Calendars</th><td>Find matching events for meeting reminders. Optional.</td></tr></tbody></table></div>
+<p>Manage access in <strong>System Settings → Privacy &amp; Security</strong>. To repeat setup, open <strong>Hlas Settings → Advanced → Show Setup Assistant</strong>.</p>
+</section>
+<section id="dictation"><h2>2. Dictate your first text</h2>
+<p>Try this in a blank note first. You’ll know the basics are working before using Hlas for an email or message.</p>
+<ol class="walkthrough"><li><strong>Open Notes and create a new note.</strong> Click in the note’s writing area. You should see a blinking vertical line—this is your <em>cursor</em>, and it marks where the words will appear.</li><li><strong>Start recording.</strong> Hold down the Command key (⌘) and Shift, then press the Space bar. In Toggle mode, release all three keys and start talking. In Push-to-talk mode, keep holding the shortcut while you talk.</li><li><strong>Say a short sentence.</strong> For example: “Remember to buy milk on the way home.” Speak at a normal pace. You don’t need to read out each letter.</li><li><strong>Stop recording.</strong> In Toggle mode, press ⌘ Shift Space again. In Push-to-talk mode, release the keys.</li><li><strong>Wait for your words.</strong> Hlas processes the recording after you stop. Your text should appear in the note when auto-insert is on; it does not need to appear word by word as you speak.</li><li><strong>Read and correct the result.</strong> Click into the text and edit it just as you would something you typed. Voice recognition can make mistakes, especially with names.</li></ol>
+<div class="note"><p><strong>Expected result:</strong> your sentence appears in Notes. If you can see the transcript in Hlas but not in Notes, check <a href="#insertion-help">the auto-insert steps below</a>.</p></div>
+<h3>Choose how you record</h3><ul><li><strong>Push-to-talk:</strong> hold the shortcut while speaking, then release to finish.</li><li><strong>Toggle:</strong> press once to start and again to stop.</li><li><strong>Cancel:</strong> press <kbd>Esc</kbd> during dictation to discard the take.</li></ul>
+<p>Change the shortcut and recording mode in <strong>Settings → General</strong>. Click the menu bar icon for recording controls; right-click it for Settings, History, updates, and Quit.</p>
+<h3 id="insertion-help">Choose whether text is pasted automatically</h3>
+<ol class="walkthrough"><li>Right-click the Hlas microphone and choose <strong>Settings</strong>.</li><li>Click <strong>General</strong> on the left.</li><li>Find <strong>Text Insertion</strong> and turn on <strong>Auto-insert transcribed text</strong>.</li><li>Leave <strong>Press Enter after inserting</strong> off while learning. This lets you review a message before sending it.</li><li>Click back into your note before starting another dictation.</li></ol>
+<figure class="guide-visual"><a href="assets/docs/general.svg" aria-label="Open General settings illustration at full size"><img src="assets/docs/general.svg" width="760" height="340" loading="lazy" alt="Illustrated General settings: select General, turn Auto-insert transcribed text on, and leave Press Enter after inserting off for review."></a><figcaption>Illustrated settings guide: these are the controls to find. The switches show a suggested starting setup, not your current settings. Select the image to view it full size.</figcaption></figure>
+<h3>Make it fit your workflow</h3><p><strong>Auto-insert transcribed text</strong> pastes into your active app and restores the previous clipboard afterward. Turn it off to copy the result yourself. <strong>Press Enter after inserting</strong> is a separate, optional setting: it can send a message immediately in chat apps.</p>
+<p>For feedback without opening the popover, enable <strong>Show on-screen recording indicator</strong> or <strong>Play sound cues</strong> in General. You can drag the floating indicator to a convenient spot.</p>
+</section>
+<section id="models"><h2>3. Models &amp; languages</h2>
+<p>You can leave your first model selected if it works well. Change it when you need a different language or want to try another balance of speed and accuracy.</p><ol class="walkthrough"><li>Right-click the microphone, choose <strong>Settings</strong>, then click <strong>Transcription</strong>.</li><li>Under <strong>Transcription Backend</strong>, select <strong>Local (WhisperKit)</strong> or <strong>Local (Parakeet)</strong>. “Local” means the recording is processed on your own Mac.</li><li>With WhisperKit, choose a model and click <strong>Download</strong> if it is not already downloaded, or <strong>Select</strong> if it is. Base is a small starting option. With local Parakeet, let its model finish downloading and preparing.</li><li>Wait for loading to finish, then try the same short sentence in Notes again.</li></ol>
+<div class="table-wrap" role="region" aria-label="Speech models" tabindex="0"><table><thead><tr><th scope="col">Option</th><th scope="col">What it offers</th><th scope="col">Where audio goes</th></tr></thead><tbody><tr><th scope="row">Local (WhisperKit)</th><td>Broad language support, several model sizes, and translation to English. Base (~140 MB) is the default model.</td><td>Stays on your Mac.</td></tr><tr><th scope="row">Local (Parakeet)</th><td>Parakeet v3, optimized for Apple Silicon. Automatically recognizes 25 European languages.</td><td>Stays on your Mac.</td></tr><tr><th scope="row">Remote (Parakeet)</th><td>An advanced option using your own server.</td><td>Sent to the server you configure.</td></tr></tbody></table></div>
+<p>A language setting describes the language you are <strong>speaking</strong>; it does not translate your words. With WhisperKit, use the Language controls in Transcription settings to choose it. Automatic detection means Hlas tries to work it out for each recording. Local Parakeet detects its supported languages automatically.</p><p>Larger Whisper models use more disk space and take longer to load. Models are cached, so you don’t download them for each session.</p>
+<details><summary>Optional: connect your own server</summary><p>Set up a <a href="https://github.com/davidbudac/hlas-server">Hlas Parakeet server</a>, select <strong>Remote (Parakeet)</strong>, enter its address, and click <strong>Test</strong>. This mode needs a network connection and uploads dictation audio to that server. Plain HTTP does not encrypt the connection. Meeting transcription still uses a local WhisperKit model.</p></details>
+</section>
+<section id="cleanup"><h2>4. Clean up your text</h2>
+<p>AI cleanup is an extra step that rewrites spoken wording into cleaner text. Basic dictation works without it. Start with this feature only after your first dictation works.</p>
+<ol class="walkthrough"><li>Right-click the microphone, open <strong>Settings</strong>, and click <strong>Text</strong>.</li><li>Find the <strong>AI Cleanup</strong> section and turn on <strong>Clean up transcripts with S1-mini</strong>.</li><li>Allow its separate model download to finish (about 350 MB). If you see a Download or Retry button, use it and wait until the model is ready.</li><li>Choose a tone. <strong>Casual</strong> suits informal wording; <strong>formal</strong> suits more formal writing. You can leave the default tone while trying it. Keep the list and email options off for your first test.</li><li>Return to Notes and dictate the example below. Compare the result with what you said.</li></ol>
+<figure class="guide-visual"><a href="assets/docs/cleanup.svg" aria-label="Open AI cleanup settings illustration at full size"><img src="assets/docs/cleanup.svg" width="760" height="340" loading="lazy" alt="Illustrated Text settings: select Text, enable Clean up transcripts with S1-mini, then choose a tone. Bullet lists and email formatting are optional."></a><figcaption>Illustrated settings guide: AI cleanup lives in Text. You don’t need to change the other options to try it. Select the image to view it full size.</figcaption></figure>
+<p><strong>“S1-mini” by “Superwhisper”</strong> runs on your Mac. It removes fillers, resolves spoken corrections, adds punctuation, and formats spoken numbers and addresses.</p>
+<div class="note"><p><strong>You say:</strong> “Let’s meet on Friday, no, Thursday at two thirty.”<br><strong>Example result:</strong> “Let’s meet on Thursday at 2:30.”</p></div>
+<ul><li><strong>Tone:</strong> casual, semi-casual, semi-formal, or formal.</li><li><strong>Allow bullet lists:</strong> format three or more listed items as Markdown bullets.</li><li><strong>Format as email:</strong> arrange a greeting, body, and sign-off.</li></ul>
+<p>AI cleanup supports English text and is not applied to meeting recordings. If the cleanup model is unavailable or cannot produce a usable result, Hlas keeps the transcript without the AI rewrite.</p>
+<div class="note"><p><strong>Keep checking the meaning.</strong> Cleanup can change wording, not just spelling. If you prefer the original wording, turn the cleanup switch off and dictate again.</p></div>
+<h3>Teach Hlas a name it keeps getting wrong</h3>
+<ol class="walkthrough"><li>In Settings → Text, find <strong>Personal Dictionary</strong> and turn on <strong>Enable personal dictionary</strong>.</li><li>Click the <strong>+</strong> below the list to add an entry.</li><li>Enter the word Hlas wrote incorrectly and the spelling you want it to use instead. For example, replace “glass” with “Hlas” only if that is a correction you want applied.</li><li>Try a new dictation containing that name. Dictionary entries affect later processing; they don’t rewrite earlier saved transcripts.</li></ol>
+<h3>Simple text rules without AI cleanup</h3><p>Dictionary replacements and any translation run before AI cleanup.</p>
+<p>Without AI cleanup, you can enable <strong>Remove filler words</strong> for English fillers, and <strong>Smart punctuation</strong> for basic capitalization and a final period. Those two rules are disabled while AI cleanup is active.</p>
+</section>
+<section id="translation"><h2>5. Translation</h2>
+<p>Translation lets you speak in one language and receive written text in another. The <em>target language</em> is the language you want to write in.</p><ol class="walkthrough"><li>Open Hlas Settings and click <strong>Translation</strong>.</li><li>Turn translation on and choose your target language—for example, English if you want English text.</li><li>If asked to download a language pack, let it finish while connected to the internet. This file lets the translation work on your Mac.</li><li>Return to your note and dictate one sentence in your spoken language. After you stop, check that the result is in your chosen target language.</li><li>Turn translation off when you want to write in the language you are speaking again.</li></ol>
+<ul><li><strong>WhisperKit to English:</strong> uses Whisper’s built-in English translation.</li><li><strong>Apple Translation:</strong> supports translation with either local engine on macOS 15+. Download any requested language packs before using it offline.</li></ul>
+<p>If automatic language detection gives unexpected results, choose your spoken language in Transcription settings. Available translation languages depend on Apple’s installed language support.</p>
+</section>
+<section id="meetings"><h2>6. Record meetings</h2>
+<p>A meeting recording is different from a short dictation: you start it at the beginning of a call and stop it at the end. Hlas creates the written transcript afterward. It does not need a meeting bot to join the call.</p><p><strong>Microphone audio</strong> means your voice. <strong>System audio</strong> means sound playing through your Mac, including the other people on a call and other playing media. On macOS 14.4+, Hlas can record both together.</p><p>Before your first full meeting, make a short test recording so you can check that both sides are captured.</p>
+<ol><li>In <strong>Settings → Meetings</strong>, choose whether to capture system audio, your microphone, or both.</li><li>Join your call as usual. Click the Hlas microphone in the menu bar, then use its <strong>meeting recording control</strong> (separate from the dictation microphone). You can also use the meeting recording item in the right-click menu. If macOS asks for System Audio Recording access, allow it to include sound from the call. Check that the meeting elapsed-time display starts.</li><li>At the end, use the same meeting control to stop. Hlas combines the recorded sound and converts it into text locally. Leave Hlas open while it processes; a long recording takes longer than a short dictation.</li><li>Open <strong>History</strong> to read the transcript. Keep <strong>Save transcripts to History</strong> enabled in Advanced settings to retain it.</li></ol>
+<p>Meeting transcripts are never pasted into another app automatically. You can dictate while a meeting is recording; dictation pauses while the finished meeting is being mixed or transcribed. If meeting transcription fails, use <strong>Retry</strong> in the popover.</p>
+<h3>Set up a reminder for a meeting</h3><ol class="walkthrough"><li>Open Settings → Meetings and turn on <strong>Enable calendar reminders</strong>.</li><li>Allow Calendar access and notifications when prompted. If access was previously denied, use the settings controls to open the relevant macOS permission page.</li><li>Select the calendars that contain your meetings. If none appear, check that they are available in your Mac’s Calendar app.</li><li>For a first test, leave title filters empty and the video-link requirement off. More filters mean fewer events will match.</li><li>Keep Hlas running. When a matching event begins, use the reminder to start recording.</li></ol>
+<h3>Optional reminder filters and automatic recording</h3><p>In Meetings settings, enable reminders, grant Calendar access, and select the calendars to watch. Optionally filter by words in the event title or require a Zoom, Google Meet, Teams, or Webex link.</p>
+<p><strong>Start meeting recording automatically</strong> adds a cancellable 10-second countdown when a matching event begins. Hlas must be running. You can assign a separate meeting recording shortcut in General settings.</p>
+</section>
+<section id="history"><h2>7. History &amp; privacy</h2>
+<p><em>History</em> is the list of transcripts Hlas has saved on this Mac. It helps you find a previous dictation or read a meeting after it finishes.</p><ol class="walkthrough"><li>Right-click the Hlas microphone and choose <strong>History</strong>.</li><li>Click a transcript to select it. Use the search field to look for a word, or choose the Meeting filter to narrow the list to meetings.</li><li>Right-click an entry to open its menu. Choose <strong>Copy</strong> to put its text on the clipboard, then click in your destination document and press <kbd>⌘</kbd> <kbd>V</kbd> to paste.</li><li>Choose <strong>Export</strong> if you want a separate file. Pick a name and location in the save window.</li></ol><p>If History is empty, open Settings → Advanced and check <strong>Save transcripts to History</strong>. Turning it on saves future transcripts; it won’t recreate earlier unsaved recordings.</p>
+<p>In <strong>Settings → Advanced</strong>, choose whether to save transcripts and how long to keep them. Retention removes older entries automatically. Deleting or clearing History permanently removes the selected saved transcripts.</p>
+<h3>What stays local</h3><p>Local speech recognition, AI cleanup, and transcript history stay on your Mac. Dictation audio files are temporary. Meeting audio is retained if transcription fails so you can retry; it is removed after successful transcription.</p>
+<p>Internet access is used for model downloads and update checks. Optional remote transcription sends audio to your configured server. Once text is inserted into another app, that app’s own storage and syncing settings apply.</p>
+</section>
+<section id="settings"><h2>8. Settings at a glance</h2>
+<div class="table-wrap" role="region" aria-label="Settings reference" tabindex="0"><table><thead><tr><th scope="col">Pane</th><th scope="col">What you can change</th></tr></thead><tbody>
+<tr><th scope="row">General</th><td>Launch at login, shortcuts, recording mode, auto-insert, Enter after inserting, recording indicator, sound cues.</td></tr>
+<tr><th scope="row">Transcription</th><td>Local or remote processing, speech models, downloads, language, server connection.</td></tr>
+<tr><th scope="row">Translation</th><td>Translation and target language.</td></tr>
+<tr><th scope="row">Text</th><td>AI cleanup, tone, lists, email formatting, filler words, punctuation, personal dictionary.</td></tr>
+<tr><th scope="row">Meetings</th><td>Audio sources, calendar reminders, event filters, automatic recording. Requires macOS 14.4+.</td></tr>
+<tr><th scope="row">Advanced</th><td>History retention, permissions, setup assistant, debug logging.</td></tr>
+</tbody></table></div>
+<p>To check for a new version, right-click the Hlas menu bar icon and choose <strong>Check for Updates</strong>.</p>
+</section>
+<section id="help"><h2>9. Troubleshooting</h2>
+<details><summary>I can’t find Hlas after opening it</summary><p>Look for the microphone at the top of your screen. There is no Dock icon. A crowded menu bar can hide it; make room among your other menu bar items.</p></details>
+<details><summary>Recording works, but no text appears</summary><ol><li>Click the Hlas microphone and see whether the latest transcript is visible. If it is, speech recognition worked.</li><li>Open Hlas Settings → General and turn on <strong>Auto-insert transcribed text</strong>.</li><li>Open your Mac’s System Settings → Privacy &amp; Security → Accessibility. Find Hlas and check that its switch is on.</li><li>Return to Notes, click in the note’s writing area, and try another short dictation.</li><li>For now, you can use Copy on the latest Hlas result and paste it into Notes with ⌘ V.</li></ol></details>
+<details><summary>Hlas says “Nothing heard”</summary><ol><li>Open System Settings → Sound → Input and select the microphone you intend to use. If using headphones, check they are connected.</li><li>Speak and check whether the input level moves.</li><li>In Privacy &amp; Security → Microphone, make sure Hlas is allowed.</li><li>Return to Hlas and record a short sentence at a normal speaking volume.</li></ol></details>
+<details><summary>A model is taking a long time to load</summary><p>The first load of a large Whisper model can take 60–90 seconds while CoreML initializes. Wait for the ready indicator. If loading fails, use Retry or Redownload in Transcription settings and check your internet connection.</p></details>
+<details><summary>The meeting has only my voice, or no sound</summary><p>Enable system audio capture in Meetings settings and check System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording. Confirm that your meeting app is playing audio before trying another recording.</p></details>
+<details><summary>AI cleanup doesn’t change my text</summary><p>Confirm that cleanup is enabled and its model has downloaded in Settings → Text. It works on English dictation, not meeting transcripts. If cleanup fails or times out, Hlas keeps the text without the rewrite.</p></details>
+<details><summary>Permissions stopped working after an update</summary><p>Open Settings → Advanced → Show Setup Assistant to repeat the checks. Use the permission controls there to open the relevant System Settings pane.</p></details>
+<details><summary>My keyboard shortcut doesn’t start recording</summary><p>First check that Hlas is running and its microphone is visible in the menu bar. Right-click it, open Settings → General, and look at <strong>Recording shortcut</strong>. Use the keys shown there—your shortcut may have been changed from the default. Check the selected recording mode too: Push-to-talk requires you to keep holding the keys. If another app uses the same shortcut, click the shortcut control and record a different combination.</p></details>
+<details><summary>Where do I open settings: in Hlas or in macOS?</summary><p><strong>Hlas Settings</strong> controls things like models and recording mode: right-click the microphone in the menu bar and choose Settings. <strong>System Settings</strong> is Apple’s app for your Mac: open the Apple menu at the top left, then choose System Settings. You use that for microphone, Accessibility, and system audio permissions.</p></details>
+<details><summary>I need more help</summary><p>Enable debug logging in Settings → Advanced, reproduce the problem, and use Reveal Log in Finder. Logs are stored at <code>~/Library/Logs/Hlas/debug.log</code>. Contact <a href="mailto:davidbudac@gmail.com">davidbudac@gmail.com</a> with your macOS version, Hlas version, and the steps that reproduce the issue.</p></details>
+</section>
+</main></div>
+<footer><a href="index.html">Back to Hlas</a> · <a href="#guide">Back to top</a></footer>
+</body></html>
