@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hlas — Fully Local Voice to Text for Mac</title>
-<meta name="description" content="Turn speech into text, entirely on your Mac. Hlas offers fully local dictation, AI cleanup, and meeting transcription. Works offline after setup.">
+<meta name="description" content="Turn speech into text, entirely on your Mac. Hlas offers local dictation, AI cleanup, speaker labels, and optional live meeting notes. Dictate offline after setup.">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -519,6 +519,8 @@ nav .container {
   color: #666;
   line-height: 1.5;
 }
+.release-note { margin: -24px 0 32px; }
+.features-section a { color: var(--pink); text-underline-offset: 3px; }
 .feature-tag {
   font-family: var(--mono);
   font-size: 10px;
@@ -1031,7 +1033,7 @@ footer .container {
       </ol>
       <p class="technical-flow-note">The speech model transcribes; S1-mini refines the text. Both run on your Mac. Dictionary replacements and any translation happen before AI cleanup.</p>
     </figure>
-    <p class="cleanup-note">Enable AI cleanup in Settings → Text. English dictation only; not meeting recordings. Requires a one-time download of about 350 MB.</p>
+    <p class="cleanup-note">Choose Polished in Settings → Text output → Cleanup. English dictation only; not meeting recordings. Requires a one-time download of about 350 MB.</p>
   </div>
 </section>
 
@@ -1059,7 +1061,7 @@ footer .container {
   <div class="container">
     <span class="label label--white">// why hlas</span>
     <h2>Your words stay on your Mac.</h2>
-    <p>Dictate a message or transcribe a meeting without uploading your audio. Download your models once, then work offline.</p>
+    <p>Dictate a message or transcribe a meeting without uploading your audio. Download your models once, then work offline. Optional meeting notes use the local or external server you choose.</p>
   </div>
 </section>
 
@@ -1171,13 +1173,17 @@ footer .container {
   <div class="container">
     <span class="label label--pink">// features</span>
     <h2>Less typing. More getting things done.</h2>
+    <p class="feature-desc release-note">New in Hlas 1.9.0: live meeting notes and focused settings. <a href="docs.html#whats-new">See what’s changed →</a></p>
     <div>
-      <div class="feature-row"><span class="feature-num">01</span><div><h3 class="feature-title">Ready when you are</h3><p class="feature-desc">One shortcut starts dictation. Your text appears where you’re already working.</p></div></div>
+      <div class="feature-row"><span class="feature-num">01</span><div><h3 class="feature-title">Ready when you are</h3><p class="feature-desc">A clear Dictate button or your shortcut starts recording. Copy, paste, and expand your last result right from the menu.</p></div></div>
       <div class="feature-row"><span class="feature-num">02</span><div><h3 class="feature-title">Speak your language</h3><p class="feature-desc">Dictate in 60+ languages with WhisperKit, or 25 European languages with Parakeet.</p></div></div>
-      <div class="feature-row"><span class="feature-num">03</span><div><h3 class="feature-title">Make it sound like you</h3><p class="feature-desc">Clean up your wording and save the right spellings for names you use often.</p></div></div>
+      <div class="feature-row"><span class="feature-num">03</span><div><h3 class="feature-title">Make it sound like you</h3><p class="feature-desc">Switch between Fast and Polished text. Optional English cleanup and your personal dictionary help with wording and names.</p></div></div>
       <div class="feature-row"><span class="feature-num">04</span><div><h3 class="feature-title">Speak in one language. Write in another.</h3><p class="feature-desc">Translate to English with Whisper, or use Apple Translation on macOS 15+.</p></div></div>
-      <div class="feature-row"><span class="feature-num">05</span><div><h3 class="feature-title">Keep a record of your meetings</h3><p class="feature-desc">Capture your mic and meeting audio, then transcribe locally. Requires macOS 14.4+.</p></div></div>
-      <div class="feature-row"><span class="feature-num">06</span><div><h3 class="feature-title">Remember to record</h3><p class="feature-desc">Get a reminder when a matching calendar event starts. Hlas must be running.</p></div></div>
+      <div class="feature-row"><span class="feature-num">05</span><div><h3 class="feature-title">Keep a record of your meetings</h3><p class="feature-desc">Capture your mic and meeting audio, with input meters to check both. Transcribe locally on macOS 14.4+.</p></div></div>
+      <div class="feature-row"><span class="feature-num">06</span><div><h3 class="feature-title">See who said what</h3><p class="feature-desc">Optional speaker labels run on your Mac. Get Speaker 1, Speaker 2, and “Me” when the audio clearly identifies your voice.</p></div></div>
+      <div class="feature-row"><span class="feature-num">07</span><div><h3 class="feature-title">Leave with notes, not just a transcript</h3><p class="feature-desc">Optional live drafts and final summaries collect decisions, actions, and open questions, with source excerpts to review. Use a local or external notes server. <a href="docs.html#meeting-notes">Set up meeting notes →</a></p></div></div>
+      <div class="feature-row"><span class="feature-num">08</span><div><h3 class="feature-title">Remember to record</h3><p class="feature-desc">Calendar reminders and a cancelable automatic-start countdown help you catch meetings. Hlas must be running.</p></div></div>
+      <div class="feature-row"><span class="feature-num">09</span><div><h3 class="feature-title">Keep the result close</h3><p class="feature-desc">An optional indicator follows your active display. Search local History, undo individual deletions, and export transcripts or meeting notes.</p></div></div>
     </div>
   </div>
 </section>
@@ -1210,7 +1216,8 @@ footer .container {
       <div class="engine-panel"><span class="engine-badge">25 European languages</span><h3>Parakeet</h3><p>Built for Apple Silicon. Recognizes your language automatically.</p></div>
       <div class="engine-panel"><span class="engine-badge">Optional · English</span><h3>AI cleanup</h3><p>Polish your dictation locally, with a choice of tone and formatting.</p></div>
     </div>
-    <details class="engine-details"><summary>Prefer to use your own server?</summary><p>Advanced users can connect a self-hosted Parakeet server. In this optional mode, dictation audio is sent to your configured server instead of being processed on your Mac. Meeting transcription still runs locally.</p></details>
+    <details class="engine-details"><summary>Prefer to use your own dictation server?</summary><p>Advanced users can connect a self-hosted Parakeet server. In this optional mode, dictation audio is sent to your configured server instead of being processed on your Mac. Meeting transcription still runs locally.</p></details>
+    <details class="engine-details"><summary>Where do optional meeting notes run?</summary><p>Meeting notes are off by default. Turn them on to send transcript text to an OpenAI-compatible server you choose. A server on this Mac keeps notes local; an external provider receives the text. Audio transcription and speaker labels stay on your Mac. <a href="docs.html#meeting-notes">Read the setup and privacy details →</a></p></details>
   </div>
 </section>
 
@@ -1343,10 +1350,10 @@ footer .container {
     <p class="download-sub">Free to download. Set up once. Dictate offline.</p>
     <a href="https://github.com/davidbudac/hlas-releases/releases/latest/download/Hlas.dmg" class="download-btn">Download Hlas</a>
     <p class="download-meta">macOS 14+ Sonoma &middot; Apple Silicon &middot; Models download on demand</p>
+    <p class="download-meta"><a href="https://github.com/davidbudac/hlas-releases/releases/tag/v1.9.0">Hlas 1.9.0 release notes</a> &middot; <a href="docs.html#setup">Five-step setup guide</a></p>
     <div class="download-tip">
       <p class="download-tip-label">// tip</p>
-      <p class="download-tip-text">macOS may show &ldquo;App Damaged&rdquo; or &ldquo;Could not verify safe.&rdquo; Run this after install to fix it:</p>
-      <code class="download-tip-code">xattr -rd com.apple.quarantine /Applications/Hlas.app</code>
+      <p class="download-tip-text">If macOS blocks the first launch, open System Settings → Privacy &amp; Security and choose Open Anyway for Hlas. <a href="docs.html#setup">Follow the installation guide →</a></p>
     </div>
   </div>
 </section>
