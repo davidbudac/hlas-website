@@ -551,7 +551,7 @@ nav .container {
 }
 .engines-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 .engine-panel {
@@ -1027,7 +1027,7 @@ footer .container {
       <figcaption id="technical-flow-caption">A closer look · the local pipeline</figcaption>
       <ol role="list">
         <li><strong>Audio capture</strong>Microphone input</li>
-        <li><strong>Speech → text</strong>WhisperKit or Parakeet v3</li>
+        <li><strong>Speech → text</strong>WhisperKit, Parakeet v3, or Bark</li>
         <li><strong>AI cleanup</strong>S1-mini · optional</li>
         <li><strong>Text insertion</strong>Into your active app</li>
       </ol>
@@ -1173,10 +1173,10 @@ footer .container {
   <div class="container">
     <span class="label label--pink">// features</span>
     <h2>Less typing. More getting things done.</h2>
-    <p class="feature-desc release-note">New in Hlas 1.9.0: live meeting notes and focused settings. <a href="docs.html#whats-new">See what’s changed →</a></p>
+    <p class="feature-desc release-note">New in Hlas 1.10.0: Bark, a local English speech model, plus storage controls for downloaded models. <a href="docs.html#whats-new">See what’s changed →</a></p>
     <div>
       <div class="feature-row"><span class="feature-num">01</span><div><h3 class="feature-title">Ready when you are</h3><p class="feature-desc">A clear Dictate button or your shortcut starts recording. Copy, paste, and expand your last result right from the menu.</p></div></div>
-      <div class="feature-row"><span class="feature-num">02</span><div><h3 class="feature-title">Speak your language</h3><p class="feature-desc">Dictate in 60+ languages with WhisperKit, or 25 European languages with Parakeet.</p></div></div>
+      <div class="feature-row"><span class="feature-num">02</span><div><h3 class="feature-title">Speak your language</h3><p class="feature-desc">Dictate in 60+ languages with WhisperKit, 25 European languages with Parakeet, or English with Bark.</p></div></div>
       <div class="feature-row"><span class="feature-num">03</span><div><h3 class="feature-title">Make it sound like you</h3><p class="feature-desc">Switch between Fast and Polished text. Optional English cleanup and your personal dictionary help with wording and names.</p></div></div>
       <div class="feature-row"><span class="feature-num">04</span><div><h3 class="feature-title">Speak in one language. Write in another.</h3><p class="feature-desc">Translate to English with Whisper, or use Apple Translation on macOS 15+.</p></div></div>
       <div class="feature-row"><span class="feature-num">05</span><div><h3 class="feature-title">Keep a record of your meetings</h3><p class="feature-desc">Capture your mic and meeting audio, with input meters to check both. Transcribe locally on macOS 14.4+.</p></div></div>
@@ -1214,6 +1214,7 @@ footer .container {
     <div class="engines-grid">
       <div class="engine-panel"><span class="engine-badge">60+ languages</span><h3>WhisperKit</h3><p>Broad language support, with built-in translation to English.</p></div>
       <div class="engine-panel"><span class="engine-badge">25 European languages</span><h3>Parakeet</h3><p>Built for Apple Silicon. Recognizes your language automatically.</p></div>
+      <div class="engine-panel"><span class="engine-badge">English · macOS 15+</span><h3>Bark</h3><p>Local English-only dictation and meetings, in Plus (about 200 MB) or Pro (about 1.2 GB).</p></div>
       <div class="engine-panel"><span class="engine-badge">Optional · English</span><h3>AI cleanup</h3><p>Polish your dictation locally, with a choice of tone and formatting.</p></div>
     </div>
     <details class="engine-details"><summary>Prefer to use your own dictation server?</summary><p>Advanced users can connect a self-hosted Parakeet server. In this optional mode, dictation audio is sent to your configured server instead of being processed on your Mac. Meeting transcription still runs locally.</p></details>
@@ -1226,7 +1227,7 @@ footer .container {
   <div class="container">
     <span class="label label--pink">// languages</span>
     <h2>Speak your language</h2>
-    <p class="languages-count">60+ with WhisperKit &middot; 25 European languages with Parakeet v3</p>
+    <p class="languages-count">60+ with WhisperKit &middot; 25 European languages with Parakeet v3 &middot; English only with Bark</p>
     <div class="language-tags">
       <span class="lang-tag">English</span>
       <span class="lang-tag">Czech</span>
@@ -1350,7 +1351,7 @@ footer .container {
     <p class="download-sub">Free to download. Set up once. Dictate offline.</p>
     <a href="https://github.com/davidbudac/hlas-releases/releases/latest/download/Hlas.dmg" class="download-btn">Download Hlas</a>
     <p class="download-meta">macOS 14+ Sonoma &middot; Apple Silicon &middot; Models download on demand</p>
-    <p class="download-meta"><a href="https://github.com/davidbudac/hlas-releases/releases/tag/v1.9.0">Hlas 1.9.0 release notes</a> &middot; <a href="docs.html#setup">Five-step setup guide</a></p>
+    <p class="download-meta"><a href="https://github.com/davidbudac/hlas-releases/releases/tag/v1.10.0">Hlas 1.10.0 release notes</a> &middot; <a href="docs.html#setup">Five-step setup guide</a></p>
     <div class="download-tip">
       <p class="download-tip-label">// tip</p>
       <p class="download-tip-text">If macOS blocks the first launch, open System Settings → Privacy &amp; Security and choose Open Anyway for Hlas. <a href="docs.html#setup">Follow the installation guide →</a></p>
