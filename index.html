@@ -551,7 +551,7 @@ nav .container {
 }
 .engines-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 .engine-panel {
@@ -1028,7 +1028,7 @@ footer .container {
       <figcaption id="technical-flow-caption">A closer look · the local pipeline</figcaption>
       <ol role="list">
         <li><strong>Audio capture</strong>Microphone input</li>
-        <li><strong>Speech → text</strong>WhisperKit, Parakeet v3, Bark, or Cohere</li>
+        <li><strong>Speech → text</strong>WhisperKit, Parakeet v3, or Cohere</li>
         <li><strong>AI cleanup</strong>S1-mini · optional</li>
         <li><strong>Text insertion</strong>Into your active app</li>
       </ol>
@@ -1177,7 +1177,7 @@ footer .container {
     <p class="feature-desc release-note">New in Hlas 1.11 and 1.12: presets for each app, live text while you speak, file transcription, questions about your meetings, and Cohere, a fourth local speech model. <a href="docs.html#whats-new">See what’s changed →</a></p>
     <div>
       <div class="feature-row"><span class="feature-num">01</span><div><h3 class="feature-title">Ready when you are</h3><p class="feature-desc">A clear Dictate button or your shortcut starts recording. Copy, paste, or edit your last result right from the menu, or transcribe it again with another model.</p></div></div>
-      <div class="feature-row"><span class="feature-num">02</span><div><h3 class="feature-title">Speak your language</h3><p class="feature-desc">Dictate in 60+ languages with WhisperKit, 25 European languages with Parakeet, 14 languages with Cohere, or English with Bark.</p></div></div>
+      <div class="feature-row"><span class="feature-num">02</span><div><h3 class="feature-title">Speak your language</h3><p class="feature-desc">Dictate in 60+ languages with WhisperKit, 25 European languages with Parakeet, or 14 languages with Cohere.</p></div></div>
       <div class="feature-row"><span class="feature-num">03</span><div><h3 class="feature-title">Make it sound like you</h3><p class="feature-desc">Switch between Fast and Polished text. Save presets for tone and formatting, and use them automatically in the apps you choose. <a href="docs.html#presets">Set up presets →</a></p></div></div>
       <div class="feature-row"><span class="feature-num">04</span><div><h3 class="feature-title">Speak in one language. Write in another.</h3><p class="feature-desc">Translate to English with Whisper, or use Apple Translation on macOS 15+.</p></div></div>
       <div class="feature-row"><span class="feature-num">05</span><div><h3 class="feature-title">Keep a record of your meetings</h3><p class="feature-desc">Capture your mic and meeting audio, with input meters to check both. Pause for the off-the-record parts. Transcribe locally on macOS 14.4+.</p></div></div>
@@ -1218,7 +1218,6 @@ footer .container {
     <div class="engines-grid">
       <div class="engine-panel"><span class="engine-badge">60+ languages</span><h3>WhisperKit</h3><p>Broad language support, with built-in translation to English.</p></div>
       <div class="engine-panel"><span class="engine-badge">25 European languages</span><h3>Parakeet</h3><p>Built for Apple Silicon. Recognizes your language automatically.</p></div>
-      <div class="engine-panel"><span class="engine-badge">English · macOS 15+</span><h3>Bark</h3><p>Local English-only dictation and meetings, in Plus (about 200 MB) or Pro (about 1.2 GB).</p></div>
       <div class="engine-panel"><span class="engine-badge">14 languages</span><h3>Cohere</h3><p>Includes Japanese, Chinese, Korean, and Arabic, but not Czech. Leaves out “um” and “uh” as it transcribes. About 600 MB.</p></div>
       <div class="engine-panel engine-panel--wide"><span class="engine-badge">Optional · English</span><h3>AI cleanup</h3><p>Polish your dictation locally, with a choice of tone and formatting.</p></div>
     </div>
@@ -1232,7 +1231,7 @@ footer .container {
   <div class="container">
     <span class="label label--pink">// languages</span>
     <h2>Speak your language</h2>
-    <p class="languages-count">60+ with WhisperKit &middot; 25 European languages with Parakeet v3 &middot; 14 with Cohere &middot; English only with Bark</p>
+    <p class="languages-count">60+ with WhisperKit &middot; 25 European languages with Parakeet v3 &middot; 14 with Cohere</p>
     <div class="language-tags">
       <span class="lang-tag">English</span>
       <span class="lang-tag">Czech</span>
