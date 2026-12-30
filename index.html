@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hlas — Fully Local Voice to Text for Mac</title>
-<meta name="description" content="Turn speech into text, entirely on your Mac. Hlas offers local dictation, AI cleanup, speaker labels, and optional live meeting notes. Dictate offline after setup.">
+<meta name="description" content="Turn speech into text, entirely on your Mac. Hlas offers local dictation, AI cleanup, meeting and file transcription, speaker labels, and optional meeting notes. Dictate offline after setup.">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -558,6 +558,7 @@ nav .container {
   border: 2px solid var(--white);
   padding: 32px;
 }
+.engine-panel--wide { grid-column: 1 / -1; }
 .engine-badge {
   font-family: var(--mono);
   font-size: 10px;
@@ -957,7 +958,7 @@ footer .container {
       <div>
         <span class="label label--pink">Fully local voice to text</span>
         <h1>Your voice.<br>Your Mac.<br><span class="pink">Fully local.</span></h1>
-        <p class="hero-sub">Speak naturally. Hlas turns your words into text in the app you’re using. Transcription and AI cleanup run entirely on your Mac.</p>
+        <p class="hero-sub">Speak naturally. Hlas turns your words into text in the app you’re using. By default, transcription and AI cleanup run entirely on your Mac.</p>
         <a href="https://github.com/davidbudac/hlas-releases/releases/latest/download/Hlas.dmg" class="hero-cta">Download for macOS</a>
         <p class="local-promise">Your audio stays with you. Works offline after setup.</p>
         <p class="hero-badge">macOS 14+ Sonoma &middot; Apple Silicon</p>
@@ -1000,9 +1001,9 @@ footer .container {
   <div class="container">
     <span class="label label--pink">// private by design</span>
     <h2>You speak. Hlas takes care of the text.</h2>
-    <p class="cleanup-lead">Lose the “ums” and false starts. Optional AI cleanup turns your dictation into clear, readable text—all on your Mac.</p>
+    <p class="cleanup-lead">Lose the “ums” and false starts. Optional AI cleanup turns your dictation into clear, readable text, right on your Mac.</p>
     <div class="local-story">
-      <p class="local-story-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M1 20h22M9 16v4m6-4v4"/></svg>All on your Mac. Nothing uploaded.</p>
+      <p class="local-story-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M1 20h22M9 16v4m6-4v4"/></svg>On your Mac. Nothing uploaded by default.</p>
       <ol class="pipeline" role="list" aria-label="Local dictation with AI cleanup enabled">
         <li class="pipe-step">
           <span class="pipe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span>
@@ -1027,13 +1028,13 @@ footer .container {
       <figcaption id="technical-flow-caption">A closer look · the local pipeline</figcaption>
       <ol role="list">
         <li><strong>Audio capture</strong>Microphone input</li>
-        <li><strong>Speech → text</strong>WhisperKit or Parakeet v3</li>
+        <li><strong>Speech → text</strong>WhisperKit, Parakeet v3, or Cohere</li>
         <li><strong>AI cleanup</strong>S1-mini · optional</li>
         <li><strong>Text insertion</strong>Into your active app</li>
       </ol>
       <p class="technical-flow-note">The speech model transcribes; S1-mini refines the text. Both run on your Mac. Dictionary replacements and any translation happen before AI cleanup.</p>
     </figure>
-    <p class="cleanup-note">Choose Polished in Settings → Text output → Cleanup. English dictation only; not meeting recordings. Requires a one-time download of about 350 MB.</p>
+    <p class="cleanup-note">Choose Polished in Settings → Text output → Cleanup. Local cleanup is for English dictation, not meeting recordings, and needs a one-time download of about 350 MB. For other languages, you can choose to send dictated text to your own notes server. <a href="docs.html#other-languages" style="color:inherit">How that works →</a></p>
   </div>
 </section>
 
@@ -1061,7 +1062,7 @@ footer .container {
   <div class="container">
     <span class="label label--white">// why hlas</span>
     <h2>Your words stay on your Mac.</h2>
-    <p>Dictate a message or transcribe a meeting without uploading your audio. Download your models once, then work offline. Optional meeting notes use the local or external server you choose.</p>
+    <p>Dictate a message or transcribe a meeting without uploading your audio. Download your models once, then work offline. A few optional features, such as meeting notes, send text to a server you choose. They stay off until you set them up.</p>
   </div>
 </section>
 
@@ -1080,7 +1081,7 @@ footer .container {
     <p class="hotkey-result">
       Press &rarr; Speak &rarr; <span>Text appears at your cursor</span> &rarr; Done.
     </p>
-    <p style="font-family:var(--mono);font-size:12px;color:#999;margin-top:16px;letter-spacing:0.05em;">Choose your own shortcut. Hold to talk, or press to start and stop.</p>
+    <p style="font-family:var(--mono);font-size:12px;color:#999;margin-top:16px;letter-spacing:0.05em;">Choose your own shortcut. Hold to talk, or press to start and stop. The Fn key or a mouse side button works too.</p>
   </div>
 </section>
 
@@ -1173,17 +1174,20 @@ footer .container {
   <div class="container">
     <span class="label label--pink">// features</span>
     <h2>Less typing. More getting things done.</h2>
-    <p class="feature-desc release-note">New in Hlas 1.10.0: storage controls for downloaded models. <a href="docs.html#whats-new">See what’s changed →</a></p>
+    <p class="feature-desc release-note">New in Hlas 1.11 and 1.12: presets for each app, live text while you speak, file transcription, questions about your meetings, and Cohere, a fourth local speech model. <a href="docs.html#whats-new">See what’s changed →</a></p>
     <div>
-      <div class="feature-row"><span class="feature-num">01</span><div><h3 class="feature-title">Ready when you are</h3><p class="feature-desc">A clear Dictate button or your shortcut starts recording. Copy, paste, and expand your last result right from the menu.</p></div></div>
-      <div class="feature-row"><span class="feature-num">02</span><div><h3 class="feature-title">Speak your language</h3><p class="feature-desc">Dictate in 60+ languages with WhisperKit, or 25 European languages with Parakeet.</p></div></div>
-      <div class="feature-row"><span class="feature-num">03</span><div><h3 class="feature-title">Make it sound like you</h3><p class="feature-desc">Switch between Fast and Polished text. Optional English cleanup and your personal dictionary help with wording and names.</p></div></div>
+      <div class="feature-row"><span class="feature-num">01</span><div><h3 class="feature-title">Ready when you are</h3><p class="feature-desc">A clear Dictate button or your shortcut starts recording. Copy, paste, or edit your last result right from the menu, or transcribe it again with another model.</p></div></div>
+      <div class="feature-row"><span class="feature-num">02</span><div><h3 class="feature-title">Speak your language</h3><p class="feature-desc">Dictate in 60+ languages with WhisperKit, 25 European languages with Parakeet, or 14 languages with Cohere.</p></div></div>
+      <div class="feature-row"><span class="feature-num">03</span><div><h3 class="feature-title">Make it sound like you</h3><p class="feature-desc">Switch between Fast and Polished text. Save presets for tone and formatting, and use them automatically in the apps you choose. <a href="docs.html#presets">Set up presets →</a></p></div></div>
       <div class="feature-row"><span class="feature-num">04</span><div><h3 class="feature-title">Speak in one language. Write in another.</h3><p class="feature-desc">Translate to English with Whisper, or use Apple Translation on macOS 15+.</p></div></div>
-      <div class="feature-row"><span class="feature-num">05</span><div><h3 class="feature-title">Keep a record of your meetings</h3><p class="feature-desc">Capture your mic and meeting audio, with input meters to check both. Transcribe locally on macOS 14.4+.</p></div></div>
-      <div class="feature-row"><span class="feature-num">06</span><div><h3 class="feature-title">See who said what</h3><p class="feature-desc">Optional speaker labels run on your Mac. Get Speaker 1, Speaker 2, and “Me” when the audio clearly identifies your voice.</p></div></div>
-      <div class="feature-row"><span class="feature-num">07</span><div><h3 class="feature-title">Leave with notes, not just a transcript</h3><p class="feature-desc">Optional live drafts and final summaries collect decisions, actions, and open questions, with source excerpts to review. Use a local or external notes server. <a href="docs.html#meeting-notes">Set up meeting notes →</a></p></div></div>
+      <div class="feature-row"><span class="feature-num">05</span><div><h3 class="feature-title">Keep a record of your meetings</h3><p class="feature-desc">Capture your mic and meeting audio, with input meters to check both. Pause for the off-the-record parts. Transcribe locally on macOS 14.4+.</p></div></div>
+      <div class="feature-row"><span class="feature-num">06</span><div><h3 class="feature-title">See who said what</h3><p class="feature-desc">Optional speaker labels run on your Mac. Get Speaker 1, Speaker 2, and “Me” when the audio clearly identifies your voice, then click a label to give it a name.</p></div></div>
+      <div class="feature-row"><span class="feature-num">07</span><div><h3 class="feature-title">Leave with notes, not just a transcript</h3><p class="feature-desc">Optional live drafts and final summaries collect decisions, actions, and open questions, with source excerpts to review. Ask questions about the transcript, too. Use a local or external notes server, and choose whether to hide names and contact details before sending. <a href="docs.html#meeting-notes">Set up meeting notes →</a></p></div></div>
       <div class="feature-row"><span class="feature-num">08</span><div><h3 class="feature-title">Remember to record</h3><p class="feature-desc">Calendar reminders and a cancelable automatic-start countdown help you catch meetings. Hlas must be running.</p></div></div>
-      <div class="feature-row"><span class="feature-num">09</span><div><h3 class="feature-title">Keep the result close</h3><p class="feature-desc">An optional indicator follows your active display. Search local History, undo individual deletions, and export transcripts or meeting notes.</p></div></div>
+      <div class="feature-row"><span class="feature-num">09</span><div><h3 class="feature-title">Keep the result close</h3><p class="feature-desc">An optional indicator follows your active display. Search local History, undo individual deletions, and export transcripts, subtitles, or meeting notes.</p></div></div>
+      <div class="feature-row"><span class="feature-num">10</span><div><h3 class="feature-title">Punctuate by voice</h3><p class="feature-desc">Say “comma”, “new paragraph”, or “scratch that” in English or Czech. Save snippets to insert longer text with a short phrase. <a href="docs.html#spoken-commands">See spoken commands →</a></p></div></div>
+      <div class="feature-row"><span class="feature-num">11</span><div><h3 class="feature-title">Bring your own recordings</h3><p class="feature-desc">Drop an audio or video file on the menu bar icon to transcribe it on your Mac, up to 3 hours long.</p></div></div>
+      <div class="feature-row"><span class="feature-num">12</span><div><h3 class="feature-title">Fit it into your workflow</h3><p class="feature-desc">Start dictation from Shortcuts, Spotlight, or Siri, or allow links from tools such as Raycast and Stream Deck. <a href="docs.html#automation">Automate Hlas →</a></p></div></div>
     </div>
   </div>
 </section>
@@ -1214,10 +1218,11 @@ footer .container {
     <div class="engines-grid">
       <div class="engine-panel"><span class="engine-badge">60+ languages</span><h3>WhisperKit</h3><p>Broad language support, with built-in translation to English.</p></div>
       <div class="engine-panel"><span class="engine-badge">25 European languages</span><h3>Parakeet</h3><p>Built for Apple Silicon. Recognizes your language automatically.</p></div>
-      <div class="engine-panel"><span class="engine-badge">Optional · English</span><h3>AI cleanup</h3><p>Polish your dictation locally, with a choice of tone and formatting.</p></div>
+      <div class="engine-panel"><span class="engine-badge">14 languages</span><h3>Cohere</h3><p>Includes Japanese, Chinese, Korean, and Arabic, but not Czech. Leaves out “um” and “uh” as it transcribes. About 600 MB.</p></div>
+      <div class="engine-panel engine-panel--wide"><span class="engine-badge">Optional · English</span><h3>AI cleanup</h3><p>Polish your dictation locally, with a choice of tone and formatting.</p></div>
     </div>
     <details class="engine-details"><summary>Prefer to use your own dictation server?</summary><p>Advanced users can connect a self-hosted Parakeet server. In this optional mode, dictation audio is sent to your configured server instead of being processed on your Mac. Meeting transcription still runs locally.</p></details>
-    <details class="engine-details"><summary>Where do optional meeting notes run?</summary><p>Meeting notes are off by default. Turn them on to send transcript text to an OpenAI-compatible server you choose. A server on this Mac keeps notes local; an external provider receives the text. Audio transcription and speaker labels stay on your Mac. <a href="docs.html#meeting-notes">Read the setup and privacy details →</a></p></details>
+    <details class="engine-details"><summary>When does text leave my Mac?</summary><p>Only when you turn on a feature that needs a server. Meeting notes and questions send transcript text to an OpenAI-compatible server you choose. The same server can clean up dictation in languages other than English. A server on this Mac keeps the text local; an external provider receives it. Audio transcription and speaker labels stay on your Mac. <a href="docs.html#meeting-notes">Read the setup and privacy details →</a></p></details>
   </div>
 </section>
 
@@ -1226,7 +1231,7 @@ footer .container {
   <div class="container">
     <span class="label label--pink">// languages</span>
     <h2>Speak your language</h2>
-    <p class="languages-count">60+ with WhisperKit &middot; 25 European languages with Parakeet v3</p>
+    <p class="languages-count">60+ with WhisperKit &middot; 25 European languages with Parakeet v3 &middot; 14 with Cohere</p>
     <div class="language-tags">
       <span class="lang-tag">English</span>
       <span class="lang-tag">Czech</span>
@@ -1350,10 +1355,10 @@ footer .container {
     <p class="download-sub">Free to download. Set up once. Dictate offline.</p>
     <a href="https://github.com/davidbudac/hlas-releases/releases/latest/download/Hlas.dmg" class="download-btn">Download Hlas</a>
     <p class="download-meta">macOS 14+ Sonoma &middot; Apple Silicon &middot; Models download on demand</p>
-    <p class="download-meta"><a href="https://github.com/davidbudac/hlas-releases/releases/tag/v1.10.1">Hlas 1.10.1 release notes</a> &middot; <a href="docs.html#setup">Five-step setup guide</a></p>
+    <p class="download-meta"><a href="https://github.com/davidbudac/hlas-releases/releases/tag/v1.12.2">Hlas 1.12.2 release notes</a> &middot; <a href="docs.html#setup">Five-step setup guide</a></p>
     <div class="download-tip">
       <p class="download-tip-label">// tip</p>
-      <p class="download-tip-text">If macOS blocks the first launch, open System Settings → Privacy &amp; Security and choose Open Anyway for Hlas. <a href="docs.html#setup">Follow the installation guide →</a></p>
+      <p class="download-tip-text">Updating from Hlas 1.11.2 or earlier? macOS asks for your permissions once more. <a href="docs.html#upgrade-permissions">See what to do →</a></p>
     </div>
   </div>
 </section>
